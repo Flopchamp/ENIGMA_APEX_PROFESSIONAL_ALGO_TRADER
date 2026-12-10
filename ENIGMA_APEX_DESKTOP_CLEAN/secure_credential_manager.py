@@ -1,5 +1,5 @@
 """
-🔒 SECURE CREDENTIAL MANAGER
+SECURE CREDENTIAL MANAGER
 Enterprise-grade credential storage and management for production trading
 Encrypts and securely stores API keys, passwords, and trading credentials
 """
@@ -8,7 +8,10 @@ import os
 import json
 import base64
 import hashlib
-import keyring
+try:
+    import keyring
+except ImportError:  # optional: the ENIGMA_MASTER_PASSWORD fallback below covers it
+    keyring = None
 from datetime import datetime, timedelta
 from typing import Dict, Optional, Any
 from cryptography.fernet import Fernet
@@ -17,6 +20,8 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import logging
 from dataclasses import dataclass, asdict
 import getpass
+import secrets
+import tempfile
 
 @dataclass
 class TradingCredentials:
@@ -47,29 +52,39 @@ class SecureCredentialManager:
         if master_password:
             self.master_password = master_password
         elif testing_mode:
-            # Use default password for testing
-            self.master_password = "testing_password_123"
+            # Ephemeral, generated per instance. Never a constant: the salt used by
+            # _derive_encryption_key is fixed, so a hardcoded password here would make
+            # the derived Fernet key fully predictable from this public source file.
+            self.master_password = secrets.token_urlsafe(32)
         else:
             self.master_password = self._get_or_create_master_password()
         
         self.encryption_key = self._derive_encryption_key(self.master_password)
         self.cipher_suite = Fernet(self.encryption_key)
         
-        # Credential storage directory
-        self.credentials_dir = os.path.join(os.path.expanduser("~"), ".enigma_apex", "credentials")
-        os.makedirs(self.credentials_dir, exist_ok=True)
+        # Credential storage directory. Testing mode gets a throwaway directory so a
+        # test run can never read, overwrite, enumerate or delete real credentials.
+        if testing_mode:
+            self._temp_dir = tempfile.TemporaryDirectory(prefix="enigma_apex_test_")
+            self.credentials_dir = self._temp_dir.name
+        else:
+            self.credentials_dir = os.path.join(os.path.expanduser("~"), ".enigma_apex", "credentials")
+            os.makedirs(self.credentials_dir, exist_ok=True)
         
         self.logger.info("Secure credential manager initialized")
     
     def _get_or_create_master_password(self) -> str:
         """Get or create master password using system keyring"""
         try:
+            if keyring is None:
+                raise ModuleNotFoundError("keyring is not installed")
+
             # Try to get existing master password
             master_password = keyring.get_password(self.app_name, "master_password")
 
             if not master_password:
                 # Create new master password
-                print("First time setup — creating secure master password")
+                print("First time setup - creating secure master password")
                 master_password = getpass.getpass("Enter master password for credential encryption: ")
 
                 if len(master_password) < 8:
@@ -82,11 +97,11 @@ class SecureCredentialManager:
             return master_password
 
         except Exception:
-            # Do NOT log the exception — it may contain keyring error text that
+            # Do NOT log the exception - it may contain keyring error text that
             # includes partial credential data on some backends.
             self.logger.warning(
                 "System keyring is unavailable. Falling back to ENIGMA_MASTER_PASSWORD "
-                "environment variable. This is LESS SECURE than keyring — the value is "
+                "environment variable. This is LESS SECURE than keyring - the value is "
                 "visible in process listings on Linux/Docker. Prefer running with a "
                 "keyring-capable backend (e.g. secretservice, Windows Credential Manager)."
             )
@@ -104,7 +119,7 @@ class SecureCredentialManager:
     def _derive_encryption_key(self, password: str) -> bytes:
         """Derive encryption key from master password using PBKDF2.
 
-        WARNING — fixed salt: two users with the same master password will derive
+        WARNING - fixed salt: two users with the same master password will derive
         the same encryption key.  This is a known trade-off made for portability
         (credential files can be moved between machines without re-keying).
         Acceptable for single-user desktop use; if multi-user support is ever
@@ -444,8 +459,10 @@ if __name__ == "__main__":
     
     # Test the credential manager
     try:
-        # Initialize with a test master password
-        credential_manager = SecureCredentialManager("test_master_password_123")
+        # Testing mode: ephemeral password, throwaway directory. Never pass a
+        # hardcoded master_password here, that writes to the real credential
+        # store with a key derivable from this file.
+        credential_manager = SecureCredentialManager(testing_mode=True)
         
         # Run security tests
         security_results = credential_manager.test_credential_security()

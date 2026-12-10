@@ -459,8 +459,10 @@ if __name__ == "__main__":
     
     # Test the credential manager
     try:
-        # Initialize with a test master password
-        credential_manager = SecureCredentialManager("test_master_password_123")
+        # Testing mode: ephemeral password, throwaway directory. Never pass a
+        # hardcoded master_password here, that writes to the real credential
+        # store with a key derivable from this file.
+        credential_manager = SecureCredentialManager(testing_mode=True)
         
         # Run security tests
         security_results = credential_manager.test_credential_security()
