@@ -1,7 +1,7 @@
 """
 🎯 ENIGMA-APEX OCR SIGNAL READER
 Real-time AlgoBox Enigma panel reading with first principles analysis
-Designed specifically for Michael Canfield's ChatGPT Agent vision
+Designed specifically for the client's ChatGPT Agent vision
 """
 
 import os
@@ -44,7 +44,7 @@ class EnigmaSignal:
 class OCRSignalReader:
     """
     Advanced OCR system for reading AlgoBox Enigma signals
-    Implements Michael's hybrid approach: OCR + Computer Vision + AI Enhancement
+    Implements the client's hybrid approach: OCR + Computer Vision + AI Enhancement
     """
     
     def __init__(self, config_path: str = "config/ocr_regions.json"):

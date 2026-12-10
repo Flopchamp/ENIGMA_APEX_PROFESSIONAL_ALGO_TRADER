@@ -34,7 +34,7 @@ class ChartStatus:
     last_update: datetime
 
 class MultiChartControlPanel:
-    """Michael's 6-Chart Visual Control Panel"""
+    """the client's 6-Chart Visual Control Panel"""
     
     def __init__(self):
         self.chart_data: Dict[int, ChartStatus] = {}
@@ -79,9 +79,9 @@ class MultiChartControlPanel:
             )
     
     def setup_gui(self):
-        """Create Michael's visual control panel"""
+        """Create the client's visual control panel"""
         self.root = tk.Tk()
-        self.root.title("🎯 MICHAEL'S 6-CHART APEX CONTROL PANEL")
+        self.root.title("🎯 6-CHART APEX CONTROL PANEL")
         self.root.geometry("1400x900")
         self.root.configure(bg='#1a1a1a')
         
@@ -102,7 +102,7 @@ class MultiChartControlPanel:
         header_frame = tk.Frame(self.root, bg='#1a1a1a', pady=10)
         header_frame.pack(fill='x')
         
-        title = tk.Label(header_frame, text="🎯 MICHAEL'S 6-CHART APEX CONTROL PANEL", 
+        title = tk.Label(header_frame, text="🎯 6-CHART APEX CONTROL PANEL", 
                         bg='#1a1a1a', fg='#00ff88', font=('Arial', 18, 'bold'))
         title.pack()
         
@@ -453,7 +453,7 @@ class MultiChartControlPanel:
             
     def run(self):
         """Start the control panel"""
-        print("🎯 Starting Michael's 6-Chart Control Panel...")
+        print("🎯 Starting the client's 6-Chart Control Panel...")
         print("📊 Most Important Indicator: Overall Margin Remaining")
         print("🎨 Visual System: Red (No Trade) | Yellow (Marginal) | Green (Trade On)")
         print("🔧 Individual Controls: Each chart has on/off switch")

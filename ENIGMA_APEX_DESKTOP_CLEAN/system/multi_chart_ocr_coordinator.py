@@ -1,7 +1,7 @@
 """
 🔍 MULTI-CHART OCR COORDINATOR
 Handles OCR reading from 6 AlgoBox charts simultaneously
-Designed for Michael's 6-chart trading setup
+Designed for the client's 6-chart trading setup
 """
 
 import os
@@ -108,7 +108,7 @@ class MultiChartOCRCoordinator:
             
     def create_default_config(self):
         """Create default 6-chart configuration template"""
-        # Michael's 6-chart layout assumptions:
+        # the client's 6-chart layout assumptions:
         # Assume 3 charts on top row, 3 on bottom row
         # Each chart approximately 400x300 pixels
         

@@ -275,7 +275,7 @@ def test_universal_configuration():
     
     # Test different trader setups
     test_configs = [
-        ("Michael", 6, 25000, "His original 6-chart request"),
+        ("the client", 6, 25000, "His original 6-chart request"),
         ("Sarah", 3, 15000, "Day trader with 3 charts"),
         ("Professional", 12, 100000, "Pro trader with 12 charts"),
         ("Beginner", 1, 5000, "New trader with 1 chart")

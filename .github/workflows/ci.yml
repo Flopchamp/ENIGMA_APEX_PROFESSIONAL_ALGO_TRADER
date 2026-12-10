@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # Matches runtime.txt, which is what the deploy target pins.
+          python-version: "3.11"
+          cache: pip
+
+      # Installing requirements.txt is not needed by the tests themselves, but it
+      # proves the deploy dependency set still resolves on Linux.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      # Scoped to tests/ on purpose. The root-level test_*.py files are ad-hoc
+      # validator scripts, not a test suite, and are slated for removal.
+      - name: Run tests
+        run: pytest tests/ -q

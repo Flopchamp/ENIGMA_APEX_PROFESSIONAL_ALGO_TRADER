@@ -330,7 +330,7 @@ tesseract --version
 ## 🎉 CONGRATULATIONS!
 
 You now have a **professional, universal trading dashboard** that can be configured for:
-- ✅ **Any trader** (not just "Michael")
+- ✅ **Any trader** (not just "the client")
 - ✅ **Any number of charts** (not hardcoded to 6)
 - ✅ **Any account size** (flexible configuration)
 - ✅ **Any trading style** (day/swing/scalp)

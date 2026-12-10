@@ -4,9 +4,6 @@ Advanced real-time compliance monitoring for all major prop trading firms
 Prevents account violations before they happen - the #1 feature prop firms need
 """
 
-import streamlit as st
-import pandas as pd
-import numpy as np
 from datetime import datetime, timedelta, time
 from typing import Dict, List, Optional, Any, Union
 from dataclasses import dataclass, asdict
@@ -14,6 +11,16 @@ from enum import Enum
 import logging
 import json
 from abc import ABC, abstractmethod
+
+# Streamlit is used only by the dashboard helpers at the bottom of this module.
+# Guarding the import keeps the rules engine importable — and therefore testable —
+# without pulling in a UI stack. See tests/test_compliance.py.
+try:
+    import streamlit as st
+    STREAMLIT_AVAILABLE = True
+except ImportError:  # pragma: no cover - headless/test environments
+    st = None
+    STREAMLIT_AVAILABLE = False
 
 class ViolationType(Enum):
     DAILY_LOSS_LIMIT = "daily_loss_limit"

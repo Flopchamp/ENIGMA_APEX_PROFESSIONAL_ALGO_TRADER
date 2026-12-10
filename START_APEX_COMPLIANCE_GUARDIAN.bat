@@ -10,7 +10,7 @@ echo.
 echo Modern Web Interface for Prop Traders
 echo Training Wheels for Apex Trader Funding
 echo.
-echo FOR: Harrison Aloo ^& Michael Canfield
+echo FOR: Enigma Apex
 echo Platform: Tradovate (configurable)
 echo.
 echo ==========================================

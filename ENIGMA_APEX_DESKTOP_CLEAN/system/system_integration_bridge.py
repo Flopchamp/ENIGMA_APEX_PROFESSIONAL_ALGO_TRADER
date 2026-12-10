@@ -1,6 +1,6 @@
 """
 🔗 SYSTEM INTEGRATION BRIDGE
-Connects Michael's 6-chart control panel to Harrison's existing systems
+Connects the client's 6-chart control panel to Harrison's existing systems
 Bridges: Visual Panel ↔ OCR ↔ Risk Manager ↔ Apex Compliance
 """
 
@@ -49,7 +49,7 @@ class SystemStatus:
 
 class SystemIntegrationBridge:
     """
-    Integration bridge connecting all Michael's systems:
+    Integration bridge connecting all the client's systems:
     - 6-Chart Visual Control Panel (Frontend)
     - Multi-Chart OCR Coordinator (Data Collection)
     - Apex Compliance Guardian (Rule Enforcement)

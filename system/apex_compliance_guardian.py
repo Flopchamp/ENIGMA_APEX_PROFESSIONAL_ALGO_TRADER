@@ -116,7 +116,7 @@ class ApexComplianceGuardian:
                            style='Header.TLabel')
         subtitle.pack()
         
-        client_info = ttk.Label(header_frame, text="FOR: Harrison Aloo & Michael Canfield | Platform: Tradovate", 
+        client_info = ttk.Label(header_frame, text="FOR: Enigma Apex | Platform: Tradovate", 
                               style='Safe.TLabel')
         client_info.pack()
         
@@ -664,7 +664,7 @@ def main():
     print("Training Wheels for Prop Firm Traders")
     print("Prevents Apex Trader Funding rule violations")
     print()
-    print("FOR: Harrison Aloo & Michael Canfield")
+    print("FOR: Enigma Apex")
     print("Platform: Tradovate (configurable)")
     print("=" * 50)
     

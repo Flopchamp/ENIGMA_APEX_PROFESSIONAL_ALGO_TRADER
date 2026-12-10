@@ -2,7 +2,7 @@
 TRAINING WHEELS FOR PROP FIRM TRADERS
 Professional trading enhancement system for prop firm traders
 
-Michael Canfield's First Principal Enhancement System:
+the client's First Principal Enhancement System:
 - Help new traders find the best single trade algo (like Enigma)
 - Apply our system to enhance their trading skills and platform
 - Multi-prop firm support with expandable dropdown selection
@@ -1818,14 +1818,14 @@ class TrainingWheelsDashboard:
         if 'selected_prop_firm' not in st.session_state:
             st.session_state.selected_prop_firm = "FTMO"
         
-        # ERM (Enigma Reversal Momentum) settings - Michael Canfield's specifications
+        # ERM (Enigma Reversal Momentum) settings - the client's specifications
         if 'erm_settings' not in st.session_state:
             st.session_state.erm_settings = {
                 "enabled": False,
                 "lookback_periods": 10,
-                "lookback_seconds": 60,        # Michael's spec: 1-2 minute lookback
-                "atr_multiplier": 0.5,         # Michael's spec: 0.25-0.5 × ATR threshold
-                "min_time_elapsed": 30,        # Michael's spec: 30 seconds to 2 minutes minimum
+                "lookback_seconds": 60,        # the client's spec: 1-2 minute lookback
+                "atr_multiplier": 0.5,         # the client's spec: 0.25-0.5 × ATR threshold
+                "min_time_elapsed": 30,        # the client's spec: 30 seconds to 2 minutes minimum
                 "max_time_elapsed": 300,       # 5 minutes maximum for signal validity
                 "auto_reverse_trade": False,   # Auto-execute reversal trades
                 "alert_sound": True,
@@ -1843,7 +1843,7 @@ class TrainingWheelsDashboard:
                 "max_position_percent": 0.25
             }
         
-        # First Principal Enhancement System - Michael Canfield's concept
+        # First Principal Enhancement System - the client's concept
         if 'first_principal_settings' not in st.session_state:
             st.session_state.first_principal_settings = {
                 "enabled": False,
@@ -2073,7 +2073,7 @@ class TrainingWheelsDashboard:
         """
         Calculate ERM (Enigma Reversal Momentum) for reversal detection
         
-        Michael Canfield's ERM Formula Implementation:
+        the client's ERM Formula Implementation:
         ERM = (P_current - E_price) × (P_current - P_n) / T_elapsed
         
         Where:
@@ -2095,7 +2095,7 @@ class TrainingWheelsDashboard:
         current_time = datetime.now()
         time_elapsed = (current_time - signal.signal_time).total_seconds()
         
-        # Michael's requirement: minimum time elapsed (30 seconds to 2 minutes)
+        # the client's requirement: minimum time elapsed (30 seconds to 2 minutes)
         min_time_seconds = st.session_state.erm_settings.get("min_time_elapsed", 30)
         if time_elapsed < min_time_seconds:
             return None
@@ -2122,7 +2122,7 @@ class TrainingWheelsDashboard:
             # Fallback: use entry price if no history available
             price_n_periods_ago = signal.entry_price
         
-        # Michael's Exact ERM Formula Implementation
+        # the client's Exact ERM Formula Implementation
         # ERM = (P_current - E_price) × (P_current - P_n) / T_elapsed
         
         p_current = current_price
@@ -2136,17 +2136,17 @@ class TrainingWheelsDashboard:
         # Calculate momentum velocity: (P_current - P_n) / T_elapsed
         momentum_velocity = (p_current - p_n) / t_elapsed_minutes
         
-        # Calculate ERM value using Michael's formula
+        # Calculate ERM value using the client's formula
         erm_value = (p_current - e_price) * momentum_velocity
         
         # Calculate dynamic threshold based on ATR
         atr = self.estimate_atr(chart_id)
         
-        # Michael's threshold: 0.25-0.5 × ATR (short-term)
+        # the client's threshold: 0.25-0.5 × ATR (short-term)
         atr_multiplier = st.session_state.erm_settings.get("atr_multiplier", 0.5)
         threshold = atr_multiplier * atr
         
-        # Determine if reversal is triggered (Michael's logic)
+        # Determine if reversal is triggered (the client's logic)
         is_reversal = False
         reversal_direction = "NONE"
         
@@ -2667,7 +2667,7 @@ class TrainingWheelsDashboard:
             st.session_state.erm_settings["enabled"] = st.checkbox(
                 "Enable ERM Detection",
                 value=st.session_state.erm_settings["enabled"],
-                help="Michael Canfield's rapid reversal detection system"
+                help="the client's rapid reversal detection system"
             )
             
             if st.session_state.erm_settings["enabled"]:
@@ -2683,7 +2683,7 @@ class TrainingWheelsDashboard:
                     max_value=1.0,
                     value=st.session_state.erm_settings.get("atr_multiplier", 0.5),
                     step=0.05,
-                    help="0.25-0.5 × ATR (Michael's specification)"
+                    help="0.25-0.5 × ATR (the client's specification)"
                 )
             
             st.markdown("---")
@@ -4373,7 +4373,7 @@ timestamp,instrument,signal_type,price,confidence
         # Show ERM status in footer
         if st.session_state.erm_settings.get("enabled", False):
             active_signals = len([s for s in st.session_state.active_enigma_signals.values() if hasattr(s, 'is_active') and s.is_active])
-            st.markdown(f"🧠 **ERM System Active** - Monitoring {active_signals} Enigma Signals | Michael Canfield's Rapid Reversal Detection System")
+            st.markdown(f"🧠 **ERM System Active** - Monitoring {active_signals} Enigma Signals | the client's Rapid Reversal Detection System")
 
 def main():
     """Main application entry point - Cloud Safe"""

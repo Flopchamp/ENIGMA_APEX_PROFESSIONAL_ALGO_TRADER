@@ -1,6 +1,6 @@
 """
 🎯 ENIGMA-APEX CHATGPT AGENT INTEGRATION
-First Principles AI Enhancement for Michael Canfield's Vision
+First Principles AI Enhancement for the client's Vision
 """
 
 import asyncio
@@ -465,7 +465,7 @@ class EnigmaApexAIAgent:
         self.is_running = False
     
     def calculate_kelly_position_size(self, win_rate: float, avg_win: float, avg_loss: float) -> float:
-        """Calculate Kelly position size (Michael's requirement)"""
+        """Calculate Kelly position size (the client's requirement)"""
         try:
             # Kelly formula: f = (bp - q) / b
             # where b = avg_win/avg_loss, p = win_rate, q = 1 - win_rate
@@ -489,7 +489,7 @@ class EnigmaApexAIAgent:
             return 0.01
     
     def analyze_first_principles(self, market_data: Dict) -> Dict:
-        """Analyze trading setup using first principles (Michael's vision)"""
+        """Analyze trading setup using first principles (the client's vision)"""
         try:
             analysis = {
                 'timestamp': datetime.now().isoformat(),
@@ -512,7 +512,7 @@ class EnigmaApexAIAgent:
             return {'error': str(e), 'recommendation': 'HOLD'}
     
     def analyze_enigma_signal(self, signal_data: Dict) -> Dict:
-        """Analyze Enigma signal for trading decision (Michael's requirement)"""
+        """Analyze Enigma signal for trading decision (the client's requirement)"""
         try:
             power = signal_data.get('power', 0)
             confluence = signal_data.get('confluence', 'L1')
@@ -525,7 +525,7 @@ class EnigmaApexAIAgent:
                 'kelly_position_size': 0.01
             }
             
-            # Analyze based on Michael's criteria
+            # Analyze based on the client's criteria
             if power >= 20 and confluence in ['L3', 'L4']:
                 analysis['signal_strength'] = 'STRONG'
                 analysis['trade_recommendation'] = 'TRADE'
@@ -544,7 +544,7 @@ class EnigmaApexAIAgent:
             return {'error': str(e), 'trade_recommendation': 'HOLD'}
     
     def real_time_guidance(self, market_conditions: Dict) -> Dict:
-        """Provide real-time trading guidance (Michael's optimization requirement)"""
+        """Provide real-time trading guidance (the client's optimization requirement)"""
         try:
             guidance = {
                 'timestamp': datetime.now().isoformat(),

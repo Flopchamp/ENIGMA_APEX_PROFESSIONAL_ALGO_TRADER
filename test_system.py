@@ -1,5 +1,5 @@
 """
-🧪 SYSTEM TEST - Michael's 6-Chart Trading System
+🧪 SYSTEM TEST - the client's 6-Chart Trading System
 Quick test to verify all components work together
 """
 
@@ -17,9 +17,9 @@ def test_imports():
     
     tests = []
     
-    # Test Michael's 6-chart control panel
+    # Test the client's 6-chart control panel
     try:
-        from michael_6_chart_control_panel import Michael6ChartControlPanel
+        from six_chart_control_panel import SixChartControlPanel
         tests.append(("6-Chart Control Panel", True))
         print("   ✅ 6-Chart Control Panel imported successfully")
     except Exception as e:
@@ -113,7 +113,7 @@ def test_configuration_files():
 def main():
     """Main test function"""
     print("=" * 60)
-    print("🧪 MICHAEL'S 6-CHART SYSTEM - COMPONENT TEST")
+    print("🧪 6-CHART SYSTEM - COMPONENT TEST")
     print("=" * 60)
     
     # Test imports
@@ -150,8 +150,8 @@ def main():
     print(f"\n🎯 OVERALL RESULT: {'✅ SYSTEM READY' if overall_success else '❌ SYSTEM NEEDS ATTENTION'}")
     
     if overall_success:
-        print("\n🚀 Ready to launch Michael's 6-Chart Trading System!")
-        print("   Next step: Run 'python launch_michael_system.py'")
+        print("\n🚀 Ready to launch the client's 6-Chart Trading System!")
+        print("   Next step: Run 'python launch_six_chart_system.py'")
     else:
         print("\n🔧 Please address the failed components before launching.")
     

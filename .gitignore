@@ -47,3 +47,10 @@ desktop.ini
 
 # Distribution sync script output
 sync_to_desktop.bat
+
+# Test artefacts
+.pytest_cache/
+.coverage
+
+# Build artefacts and release archives (publish these via GitHub Releases)
+*.zip

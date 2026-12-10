@@ -1,5 +1,5 @@
 """
-🚀 MICHAEL'S 6-CHART ALGO TRADING SYSTEM LAUNCHER
+🚀 6-CHART ALGO TRADING SYSTEM LAUNCHER
 Simple launcher for the complete integrated system
 
 Features:
@@ -21,8 +21,8 @@ from datetime import datetime
 sys.path.append(os.path.join(os.path.dirname(__file__), 'system'))
 
 try:
-    # Import Michael's systems
-    from michael_6_chart_control_panel import Michael6ChartControlPanel
+    # Import the client's systems
+    from six_chart_control_panel import SixChartControlPanel
     from system_integration_bridge import SystemIntegrationBridge
     
     # Optional: Import Harrison's systems if available
@@ -37,9 +37,9 @@ except ImportError as e:
     print("⚠️  Please ensure all system files are in the 'system/' directory")
     sys.exit(1)
 
-class MichaelSystemLauncher:
+class SixChartSystemLauncher:
     """
-    Main launcher for Michael's 6-chart trading system
+    Main launcher for the client's 6-chart trading system
     Coordinates the visual panel with all backend systems
     """
     
@@ -51,14 +51,14 @@ class MichaelSystemLauncher:
         self.integration_bridge = None
         self.control_panel = None
         
-        self.logger.info("🚀 Michael's 6-Chart System Launcher initialized")
+        self.logger.info("🚀 the client's 6-Chart System Launcher initialized")
     
     def setup_logging(self):
         """Setup logging for the launcher"""
         log_dir = "logs"
         os.makedirs(log_dir, exist_ok=True)
         
-        log_filename = f"michael_system_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
+        log_filename = f"six_chart_system_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
         log_path = os.path.join(log_dir, log_filename)
         
         logging.basicConfig(
@@ -99,7 +99,7 @@ class MichaelSystemLauncher:
             
             # Initialize visual control panel
             self.logger.info("   📊 Initializing 6-Chart Control Panel...")
-            self.control_panel = Michael6ChartControlPanel()
+            self.control_panel = SixChartControlPanel()
             
             # Connect control panel to integration bridge
             self.logger.info("   🔌 Connecting systems...")
@@ -129,7 +129,7 @@ class MichaelSystemLauncher:
     
     def start_systems(self):
         """Start all systems"""
-        self.logger.info("🚀 Starting Michael's 6-Chart Trading System...")
+        self.logger.info("🚀 Starting the client's 6-Chart Trading System...")
         
         try:
             # Start the integration bridge (backend systems)
@@ -151,7 +151,7 @@ class MichaelSystemLauncher:
     
     def stop_systems(self):
         """Stop all systems gracefully"""
-        self.logger.info("🛑 Stopping Michael's 6-Chart Trading System...")
+        self.logger.info("🛑 Stopping the client's 6-Chart Trading System...")
         
         try:
             if self.integration_bridge:
@@ -165,7 +165,7 @@ class MichaelSystemLauncher:
     def run(self):
         """Main run method - launches the complete system"""
         self.logger.info("=" * 60)
-        self.logger.info("🎯 MICHAEL'S 6-CHART ALGO TRADING SYSTEM")
+        self.logger.info("🎯 6-CHART ALGO TRADING SYSTEM")
         self.logger.info("   Features: Visual Control + OCR + Apex Compliance")
         self.logger.info("=" * 60)
         
@@ -202,13 +202,13 @@ class MichaelSystemLauncher:
             # Always try to stop systems cleanly
             self.stop_systems()
         
-        self.logger.info("👋 Michael's 6-Chart System shutdown complete")
+        self.logger.info("👋 the client's 6-Chart System shutdown complete")
         return True
 
 def print_startup_banner():
     """Print system startup banner"""
     print("\n" + "=" * 70)
-    print("🎯 MICHAEL'S 6-CHART ALGORITHMIC TRADING SYSTEM")
+    print("🎯 6-CHART ALGORITHMIC TRADING SYSTEM")
     print("=" * 70)
     print("📊 Features:")
     print("   🔴🟢🟡 6-Chart Visual Control Panel")
@@ -231,7 +231,7 @@ def main():
     print_startup_banner()
     
     # Create and run the launcher
-    launcher = MichaelSystemLauncher()
+    launcher = SixChartSystemLauncher()
     success = launcher.run()
     
     if success:

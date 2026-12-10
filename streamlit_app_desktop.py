@@ -2,7 +2,7 @@
 TRAINING WHEELS FOR PROP FIRM TRADERS - DESKTOP VERSION
 Professional trading enhancement system for prop firm traders - Full Desktop Functionality
 
-Michael Canfield's First Principal Enhancement System:
+the client's First Principal Enhancement System:
 - Help new traders find the best single trade algo (like Enigma)
 - Apply our system to enhance their trading skills and platform
 - Multi-prop firm support with expandable dropdown selection

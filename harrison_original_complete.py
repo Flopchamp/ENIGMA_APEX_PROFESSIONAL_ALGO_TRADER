@@ -2149,7 +2149,7 @@ class TrainingWheelsDashboard:
     
     def calculate_erm(self, chart_id: int, current_price: float) -> Optional[ERMCalculation]:
         """
-        Calculate Enigma Reversal Momentum (ERM) using Michael Canfield's formula
+        Calculate Enigma Reversal Momentum (ERM) using the client's formula
         
         ERM = (P_current - E_price) × V_momentum
         where V_momentum = (P_current - P_n) / T_elapsed
