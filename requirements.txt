@@ -33,3 +33,7 @@ typing-extensions>=4.5.0
 
 # Security and authentication
 cryptography>=41.0.0
+# Optional: secure_credential_manager uses the system keyring when present and
+# falls back to the ENIGMA_MASTER_PASSWORD env var when it is not (e.g. on Render,
+# where there is no keyring backend).
+keyring>=24.0.0
